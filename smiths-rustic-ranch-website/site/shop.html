@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mercantile — Shop | Smith's Rustic Ranch</title>
+<meta name="description" content="Shop local raw honey, farm fresh eggs, and homemade goods from Smith's Rustic Ranch. Pick-up at the farm in Otterbein, IN. Honey ships within Indiana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Shop-specific styles */
+  .shop-filters {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: var(--sp-6);
+  }
+  .filter-btn {
+    background: var(--paper);
+    border: 2px solid var(--burlap-dark);
+    color: var(--coffee);
+    padding: .55rem 1.2rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: .95rem;
+  }
+  .filter-btn:hover { border-color: var(--honey); color: var(--honey-dark); }
+  .filter-btn.active {
+    background: var(--honey);
+    color: var(--espresso);
+    border-color: var(--honey-dark);
+  }
+  .product-card.hidden { display: none; }
+  .shop-banner {
+    background: var(--paper);
+    border: 2px dashed var(--honey);
+    padding: var(--sp-4) var(--sp-5);
+    margin: 0 auto var(--sp-8);
+    max-width: 800px;
+    text-align: center;
+    border-radius: 4px;
+  }
+  .shop-banner p { margin: 0; }
+  .shop-banner strong { color: var(--barn-red); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>🛒 Online Ordering Now LIVE</span>
+  <span>Pick-up at the farm · Honey ships within IN</span>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="https://static.wixstatic.com/media/6b4e7c_6b0ab4839bc24110991646260378ddee~mv2.png/v1/fill/w_200,h_200,al_c,q_85/Country%20Grill%20Kitchen%20Logo.png" alt=""></span>
+      <span class="brand-text"><h1>Smith's Rustic Ranch</h1><p>&amp; Country Grill Kitchen</p></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav><ul class="nav-tabs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="honey.html">Honey &amp; Bees</a></li>
+      <li><a href="farm.html">Farm Fresh</a></li>
+      <li><a href="bakery.html">The Bakery</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="script">come on in &amp; pull up a basket</span>
+  <p class="eyebrow">The Mercantile</p>
+  <h1>Take a little of the <em style="color:var(--barn-red);font-style:italic">homestead</em> home with ya.</h1>
+  <p>Honey, eggs, custom cakes, holiday treats, and pantry favorites. Add what ya like — checkout's just a chat away.</p>
+</section>
+
+<!-- SHIPPING / POLICY BANNER -->
+<section class="section" style="padding-top:var(--sp-6);padding-bottom:0">
+  <div class="shop-banner fade-in" style="background:linear-gradient(135deg,var(--paper),var(--burlap));border-color:var(--barn-red);border-style:solid;border-width:3px">
+    <p style="margin-bottom:var(--sp-3);font-size:1.15rem"><strong style="color:var(--barn-red);font-size:1.25rem">🛒 Order online &amp; check out with Stripe →</strong></p>
+    <a href="https://paymegpt.com/shop/smiths-rustic-ranch" target="_blank" rel="noopener" class="btn btn-primary" style="margin-bottom:var(--sp-3)">Open the Live Shop &amp; Check Out →</a>
+    <p style="margin:0;font-size:.92rem"><strong>📦 Shipping:</strong> Honey &amp; select retail items ship within Indiana only · <strong>📍 Pick-up always welcome</strong> at the farm in Otterbein, IN</p>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section class="section section-paper" style="padding-top:var(--sp-4)">
+  <div class="container">
+    <div class="shop-filters fade-in">
+      <button class="filter-btn active" data-filter="all">All Goods</button>
+      <button class="filter-btn" data-filter="honey">🍯 Honey</button>
+      <button class="filter-btn" data-filter="farm">🥚 Farm Fresh</button>
+      <button class="filter-btn" data-filter="bakery">🥧 Bakery</button>
+      <button class="filter-btn" data-filter="seasonal">🍓 Seasonal</button>
+      <button class="filter-btn" data-filter="gift">🎁 Gifts</button>
+    </div>
+
+    <div class="products-grid" id="shop-grid">
+      <!-- HONEY -->
+      <article class="product-card fade-in" data-cat="honey gift">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_59b3b2a253474d01b4fb90431ccedaa1~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_59b3b2a253474d01b4fb90431ccedaa1~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— pocket-sized</span>
+          <h3>2 oz Honey Bear</h3>
+          <p>The little fella that wins parties and weddings. Packs a punch in cuteness.</p>
+          <div class="product-foot"><span class="price">$4</span><a href="#" class="btn-mini" data-product="2 oz Honey Bear" data-price="4">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_d3c008ef65304e02a9a90defc93b1d64~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_d3c008ef65304e02a9a90defc93b1d64~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— breakfast favorite</span>
+          <h3>8 oz Squeeze Bottle</h3>
+          <p>The everyday bottle that keeps things tidy and travels well.</p>
+          <div class="product-foot"><span class="price">$8</span><a href="#" class="btn-mini" data-product="8 oz Squeeze Bottle" data-price="8">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey gift">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_a0b3584d7ecd4d319da48a8851eee693~mv2_d_2448_3264_s_4_2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_a0b3584d7ecd4d319da48a8851eee693~mv2_d_2448_3264_s_4_2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— hostess gift hero</span>
+          <h3>8 oz Corked Gift Bottle</h3>
+          <p>Wrap a ribbon around it and you're done. Gorgeous as a present.</p>
+          <div class="product-foot"><span class="price">$12</span><a href="#" class="btn-mini" data-product="8 oz Corked Gift Bottle" data-price="12">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_0dd6b97f63d84b438ac02ccebc115208~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_0dd6b97f63d84b438ac02ccebc115208~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— our most popular</span>
+          <h3>1 lb Inverted Squeeze</h3>
+          <p>No-drip lid. Counter-friendly. Real workhorse of the lineup.</p>
+          <div class="product-foot"><span class="price">$12</span><a href="#" class="btn-mini" data-product="1 lb Inverted Squeeze" data-price="12">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_8ac81606adf343e1b37d72fd08a82b01~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_8ac81606adf343e1b37d72fd08a82b01~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— for serious cooks</span>
+          <h3>2 lb Glass Jar</h3>
+          <p>Bakers, tea-drinkers, biscuit-spreaders. Pretty enough to leave on the counter.</p>
+          <div class="product-foot"><span class="price">$18</span><a href="#" class="btn-mini" data-product="2 lb Glass Jar" data-price="18">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_c8abd10a790d44fc85831cc9419611f0~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_c8abd10a790d44fc85831cc9419611f0~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— stock the pantry</span>
+          <h3>4 lb Glass Jar</h3>
+          <p>For homesteaders, canners, and folks who measure honey like flour.</p>
+          <div class="product-foot"><span class="price">$32</span><a href="#" class="btn-mini" data-product="4 lb Glass Jar" data-price="32">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey gift">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_eab238d56e014843a0fa5d910bbc7a13~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_eab238d56e014843a0fa5d910bbc7a13~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— 8 flavors</span>
+          <h3>Honey Sticks (8 flavors)</h3>
+          <p>Strawberry, orange, blueberry, peppermint, lemon, root beer, watermelon, cinnamon.</p>
+          <div class="product-foot"><span class="price">$0.50 <small>ea</small></span><a href="#" class="btn-mini" data-product="Honey Sticks" data-price="0.50">Pick Flavors</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="honey gift">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_5b469655395c4c3da599d0b6d8636e75~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_5b469655395c4c3da599d0b6d8636e75~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— honey in its purest form</span>
+          <h3>Comb Honey</h3>
+          <p>Whole honeycomb — wax and all. Cheese-board MVP. Most honest food on earth.</p>
+          <div class="product-foot"><span class="price">$15+</span><a href="#" class="btn-mini" data-product="Comb Honey" data-price="15">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <!-- FARM -->
+      <article class="product-card fade-in" data-cat="farm">
+        <div class="product-img" style="background:linear-gradient(135deg,var(--burlap),var(--honey));display:grid;place-items:center"><span style="font-size:6rem">🥚</span></div>
+        <div class="product-info">
+          <span class="product-tag">— gathered fresh daily</span>
+          <h3>Farm Fresh Eggs</h3>
+          <p>Marigold-yolked, free-roamin', sunrise-gathered. Per dozen.</p>
+          <div class="product-foot"><span class="price">$4 <small>/doz</small></span><a href="#" class="btn-mini" data-product="Farm Fresh Eggs (dozen)" data-price="4">Add to Cart</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="farm seasonal">
+        <div class="product-img" style="background:linear-gradient(135deg,#d6e2c4,var(--moss));display:grid;place-items:center"><span style="font-size:6rem">🥕</span></div>
+        <div class="product-info">
+          <span class="product-tag">— what's pickin' this week</span>
+          <h3>Seasonal Produce Box</h3>
+          <p>Whatever's good and ready: tomatoes, peppers, beans, herbs, squash. Ask for what's in.</p>
+          <div class="product-foot"><span class="price">Inquire</span><a href="contact.html" class="btn-mini">Ask What's Fresh</a></div>
+        </div>
+      </article>
+
+      <!-- BAKERY -->
+      <article class="product-card fade-in" data-cat="bakery">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_27adf603c200472eafcc884eef7f2c7a~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_27adf603c200472eafcc884eef7f2c7a~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— baked the morning of</span>
+          <h3>Daily Bakery Spread</h3>
+          <p>Breads, pastries, cookies, bars, pies. Whatever's coming out of the oven today.</p>
+          <div class="product-foot"><span class="price">Varies</span><a href="contact.html" class="btn-mini">Ask What's Out</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="bakery">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_9c622d891b474a11b4edf703b192551a~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_9c622d891b474a11b4edf703b192551a~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— Marietta's specialty</span>
+          <h3>Custom Specialty Cake</h3>
+          <p>Birthdays, anniversaries, weddings, celebrations. Individual or 13"x9" sheet.</p>
+          <div class="product-foot"><span class="price">Quote</span><a href="contact.html" class="btn-mini">Request a Quote</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="bakery gift">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_b33df75313d04c88b7e1bfea179a532e~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_b33df75313d04c88b7e1bfea179a532e~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— small-batch sweet</span>
+          <h3>Handcrafted Candy</h3>
+          <p>Chocolates, dipped goods, traditional confections. Beautiful as gifts.</p>
+          <div class="product-foot"><span class="price">Inquire</span><a href="contact.html" class="btn-mini">Order Candy</a></div>
+        </div>
+      </article>
+
+      <!-- SEASONAL -->
+      <article class="product-card fade-in" data-cat="seasonal bakery">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_92774d7ffd694a458f234d06a6b45083~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_92774d7ffd694a458f234d06a6b45083~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— what's in season</span>
+          <h3>Seasonal Bakery Special</h3>
+          <p>Strawberries (spring), blueberries (summer), apple-cinnamon &amp; pumpkin (fall), chocolate (winter).</p>
+          <div class="product-foot"><span class="price">Varies</span><a href="contact.html" class="btn-mini">See What's New</a></div>
+        </div>
+      </article>
+
+      <article class="product-card fade-in" data-cat="seasonal bakery gift">
+        <div class="product-img"><img src="https://static.wixstatic.com/media/6b4e7c_f0f17d370f934acd8eebafde34476740~mv2.jpg/v1/fill/w_700,h_525,al_c,q_85,enc_avif,quality_auto/6b4e7c_f0f17d370f934acd8eebafde34476740~mv2.jpg" alt=""></div>
+        <div class="product-info">
+          <span class="product-tag">— make every holiday a memory</span>
+          <h3>Holiday Treat Box</h3>
+          <p>Decorated cookies, specialty cakes, pastries, candy. Reserve early, holidays go fast.</p>
+          <div class="product-foot"><span class="price">Quote</span><a href="contact.html" class="btn-mini">Reserve a Box</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="section section-burlap">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">How Ordering Works</p>
+      <h2>Three friendly ways</h2>
+      <p>Pick whatever's easiest — they all end with a happy stomach.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile fade-in">
+        <div class="tile-icon">💬</div>
+        <h3>Tap "Add to Cart"</h3>
+        <p>Click any "Add to Cart" button — our country helper'll pop up to take your order, your name, and your pick-up details.</p>
+      </div>
+      <div class="tile fade-in">
+        <div class="tile-icon">📞</div>
+        <h3>Just Call</h3>
+        <p>Call Marietta at <strong>(765) 459-1216</strong> for bakery items, or Greg at <strong>(765) 977-1525</strong> for honey/bee questions.</p>
+      </div>
+      <div class="tile fade-in">
+        <div class="tile-icon">📍</div>
+        <h3>Stop By</h3>
+        <p>Pick-up at the farm — <strong>9682 N 875 E, Otterbein, IN</strong>. Call ahead so we know to expect ya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <p class="eyebrow" style="color:var(--honey)">Ready to check out?</p>
+  <h2>The Mercantile is open 24/7</h2>
+  <p>Browse the full live shop, pay securely with Stripe, and we'll have your order ready for pick-up or shipping within Indiana.</p>
+  <div style="display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap">
+    <a href="https://paymegpt.com/shop/smiths-rustic-ranch" target="_blank" rel="noopener" class="btn btn-secondary">🛒 Open the Live Shop →</a>
+    <a href="contact.html" class="btn btn-ghost" style="color:var(--paper);border-color:var(--paper)">Got questions? Holler →</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <div class="logo-line"><img src="https://static.wixstatic.com/media/6b4e7c_6b0ab4839bc24110991646260378ddee~mv2.png/v1/fill/w_200,h_200,al_c,q_85/Country%20Grill%20Kitchen%20Logo.png" alt=""><h3>Smith's Rustic Ranch</h3></div>
+      <p>Down on the farm since 1837.</p>
+      <p style="font-family:var(--font-body);font-size:.9rem;color:var(--burlap)">9682 N 875 E<br>Otterbein, IN 47970</p>
+    </div>
+    <div class="footer-col"><h4>The Farm</h4><ul><li><a href="honey.html">Honey &amp; Bees</a></li><li><a href="farm.html">Farm Fresh</a></li><li><a href="bakery.html">The Bakery</a></li><li><a href="shop.html">Shop</a></li></ul></div>
+    <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Visit Us</a></li><li><a href="https://www.facebook.com/smithsrusticranch/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    <div class="footer-col"><h4>Holler</h4><ul><li><a href="tel:17659771525">(765) 977-1525</a></li><li><a href="tel:17654591216">(765) 459-1216</a></li><li><a href="mailto:countrygrillac@gmail.com">countrygrillac@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© <span data-year>2025</span> Smith's Rustic Ranch, LLC</span><span>Hoosier Homestead · 1977</span><span>Otterbein, IN</span></div>
+</footer>
+
+<script src="https://paymegpt.com/widget.js" data-widget="22413088" async></script>
+<script src="assets/script.js"></script>
+<script>
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#shop-grid .product-card').forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        if (filter === 'all' || cats.includes(filter)) card.classList.remove('hidden');
+        else card.classList.add('hidden');
+      });
+    });
+  });
+
+  // Add to Cart now points to the live PayMeGPT shop
+  const SHOP_URL = 'https://paymegpt.com/shop/smiths-rustic-ranch';
+  document.querySelectorAll('[data-product]').forEach(btn => {
+    btn.setAttribute('href', SHOP_URL);
+    btn.setAttribute('target', '_blank');
+    btn.setAttribute('rel', 'noopener');
+    btn.addEventListener('click', (e) => {
+      // Let the link open the live shop normally
+    });
+  });
+</script>
+</body>
+</html>

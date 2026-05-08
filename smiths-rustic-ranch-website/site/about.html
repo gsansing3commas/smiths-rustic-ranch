@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Smith's Rustic Ranch</title>
+<meta name="description" content="Four generations on the same Indiana land. Greg & Marietta Smith run a Hoosier Homestead farm, Country Grill Kitchen bakery, and S.R.R. Business Services from Otterbein, IN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .timeline {
+    max-width: 720px;
+    margin: var(--sp-8) auto 0;
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--honey);
+    background-image: linear-gradient(to bottom, var(--honey) 50%, transparent 50%);
+    background-size: 4px 12px;
+  }
+  .tl-item { position: relative; margin-bottom: var(--sp-6); padding-bottom: var(--sp-2); }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--barn-red);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--barn-red);
+  }
+  .tl-year {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--barn-red);
+    font-size: 1.3rem;
+    margin-bottom: 2px;
+  }
+  .tl-item h4 {
+    font-family: var(--font-display);
+    margin-bottom: var(--sp-2);
+    font-size: 1.2rem;
+  }
+  .tl-item p { color: var(--coffee); }
+
+  .biz-card {
+    background: var(--paper);
+    padding: var(--sp-6);
+    border: 1px solid var(--burlap-dark);
+    border-top: 4px solid var(--honey);
+    position: relative;
+  }
+  .biz-card.cgk { border-top-color: var(--barn-red); }
+  .biz-card.srr { border-top-color: var(--forest); }
+  .biz-card h3 { font-size: 1.5rem; margin-bottom: var(--sp-2); }
+  .biz-card .biz-tagline { font-family: var(--font-script); font-size: 1.3rem; color: var(--saddle); margin-bottom: var(--sp-3); display: block; line-height: 1; }
+  .biz-card .biz-list { list-style: none; padding: 0; margin: var(--sp-3) 0; }
+  .biz-card .biz-list li { padding: .35rem 0; border-bottom: 1px dashed var(--burlap-dark); font-size: .95rem; color: var(--coffee); }
+  .biz-card .biz-list li:last-child { border-bottom: none; }
+  .biz-card .biz-list li::before { content: '✦'; color: var(--honey-dark); margin-right: var(--sp-2); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📜 Our Story · Four Generations</span>
+  <span>A Hoosier Homestead Since 1837</span>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="https://static.wixstatic.com/media/6b4e7c_6b0ab4839bc24110991646260378ddee~mv2.png/v1/fill/w_200,h_200,al_c,q_85/Country%20Grill%20Kitchen%20Logo.png" alt=""></span>
+      <span class="brand-text"><h1>Smith's Rustic Ranch</h1><p>&amp; Country Grill Kitchen</p></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav><ul class="nav-tabs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="honey.html">Honey &amp; Bees</a></li>
+      <li><a href="farm.html">Farm Fresh</a></li>
+      <li><a href="bakery.html">The Bakery</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html" class="active">Our Story</a></li>
+      <li><a href="contact.html">Visit Us</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="script">our story, told plain</span>
+  <p class="eyebrow">The Smith Family · Otterbein, Indiana</p>
+  <h1>One <em style="color:var(--barn-red);font-style:italic">family</em>, one piece of land, <br>nearly two hundred years.</h1>
+  <p>Three little businesses runnin' out of one big homestead — built slow, kept honest, and passed down with care.</p>
+</section>
+
+<!-- HONOR STAMP -->
+<section class="section section-cream">
+  <div class="container container-narrow text-center fade-in">
+    <div class="badges" style="justify-content:center;margin-bottom:var(--sp-5)">
+      <span class="stamp" style="transform:rotate(-3deg);font-size:.85rem;padding:.6rem 1.4rem;border-width:3px">★ Hoosier Homestead Award · 1977</span>
+      <span class="stamp gold" style="transform:rotate(2deg);font-size:.85rem;padding:.6rem 1.4rem;border-width:3px">★ Centennial Award · 1977</span>
+    </div>
+    <p style="font-size:1.2rem;font-style:italic;color:var(--coffee);max-width:680px;margin:0 auto">
+      In <strong>1977</strong>, the State of Indiana gave our family two of the highest honors a working farm can earn — for keepin' the same piece of land in the same family for over a hundred years and never lettin' it stop bein' a real, working homestead.
+    </p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section section-paper">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">A Few Important Dates</p>
+      <h2>How we got here</h2>
+    </div>
+
+    <div class="timeline fade-in">
+      <div class="tl-item">
+        <div class="tl-year">1837</div>
+        <h4>The land becomes a homestead</h4>
+        <p>The Smith family settles the land that's been ours ever since. Ten miles west of what'd later become Otterbein.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1977</div>
+        <h4>Hoosier Homestead &amp; Centennial Awards</h4>
+        <p>The State of Indiana recognizes the farm for over a century of unbroken family ownership and continuous operation as a working homestead.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">July 2000</div>
+        <h4>The bees arrive</h4>
+        <p>Greg &amp; Marietta become lifetime members of the Indiana Beekeepers Association. Greg attends Beekeeping School in Carmel, Indiana — and the apiary's been growin' ever since.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023</div>
+        <h4>Country Grill Kitchen opens</h4>
+        <p>Marietta launches her Serve Safe certified cottage bakery — bringing 25+ years of cookin' for family and friends to a wider table.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Today</div>
+        <h4>Three little businesses, one big homestead</h4>
+        <p>Smith's Rustic Ranch, Country Grill Kitchen, and S.R.R. Business Services — all run from the same land, by the same family, with the same standards.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Soon</div>
+        <h4>The Country Grill &amp; Activity Center</h4>
+        <p>A real storefront. A bigger kitchen. Family activities, festivals, live events, and rentable space for our community. Stay tuned — and call us if you'd like to be part of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET GREG & MARIETTA -->
+<section class="section section-burlap">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">The Folks Behind It All</p>
+      <h2>Meet Greg &amp; Marietta</h2>
+    </div>
+
+    <div class="feature-row fade-in">
+      <div class="feature-img-wrap tilt-l">
+        <img src="https://static.wixstatic.com/media/6b4e7c_1ce662fabf304f18b983712c4a65dcba~mv2_d_3024_4032_s_4_2.jpg/v1/fill/w_700,h_875,al_c,q_85,enc_avif,quality_auto/6b4e7c_1ce662fabf304f18b983712c4a65dcba~mv2_d_3024_4032_s_4_2.jpg" alt="Greg Smith with his bees">
+      </div>
+      <div class="feature-content">
+        <span class="script" style="color:var(--saddle);font-size:1.6rem">— the beekeeper —</span>
+        <h2 style="margin-top:var(--sp-2)">Greg Smith</h2>
+        <p>Greg's the one out there with the smoker and the veil. Lifetime member of the Indiana Beekeepers Association since July 2000, graduate of Beekeeping School in Carmel, IN, and the kind of fella who'd rather talk about queen-rearing than the weather.</p>
+        <p>He handles the apiary, swarm removals, pollination services, and beekeeping mentorship — and he takes phone calls after 3 PM, when the day's hive work is done.</p>
+        <p style="margin-top:var(--sp-3)"><strong>📞 (765) 977-1525</strong> &middot; <a href="mailto:smithsrusticranch@gmail.com">smithsrusticranch@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="feature-row fade-in">
+      <div class="feature-img-wrap tilt-r">
+        <img src="https://static.wixstatic.com/media/d663cc765fbe4b91926dfc4838a660cf.jpg/v1/fill/w_700,h_875,al_c,q_85,enc_avif,quality_auto/d663cc765fbe4b91926dfc4838a660cf.jpg" alt="Country Grill Kitchen">
+      </div>
+      <div class="feature-content">
+        <span class="script" style="color:var(--saddle);font-size:1.6rem">— the kitchen &amp; the books —</span>
+        <h2 style="margin-top:var(--sp-2)">Marietta Smith</h2>
+        <p>Marietta runs Country Grill Kitchen, the bakery side of the homestead. She's a <strong>certified nutritionist</strong>, <strong>Serve Safe certified</strong>, and the woman behind every cake, pie, pastry, candy, and casserole that leaves the kitchen.</p>
+        <p>She also runs <strong>S.R.R. Business Services</strong> — over 25 years of bookkeeping, business consulting, and freelance writing. Yes, she does it all. Yes, she sleeps. Sometimes.</p>
+        <p style="margin-top:var(--sp-3)"><strong>📞 (765) 459-1216</strong> &middot; <a href="mailto:countrygrillac@gmail.com">countrygrillac@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE BUSINESSES -->
+<section class="section section-paper">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">Three Little Businesses</p>
+      <h2>One homestead, three doorways</h2>
+      <p>Each one's its own thing — but they all share the same land, the same family, and the same word-is-bond way of doin' business.</p>
+    </div>
+
+    <div class="tiles" style="margin-top:var(--sp-8)">
+      <div class="biz-card fade-in">
+        <span class="biz-tagline">— since 1837 —</span>
+        <h3>🌾 Smith's Rustic Ranch, LLC</h3>
+        <p>The original homestead. The land, the hives, the chickens, the gardens — and the family that's been runnin' it for nearly two hundred years.</p>
+        <ul class="biz-list">
+          <li>Local raw honey &amp; honey products</li>
+          <li>Farm fresh eggs</li>
+          <li>Seasonal produce</li>
+          <li>Chickens, turkeys, guineas</li>
+          <li>Beekeeping services &amp; mentorship</li>
+          <li>Swarm removal &amp; pollination</li>
+        </ul>
+        <p><strong>📞</strong> (765) 977-1525 (after 3 PM)<br><strong>✉️</strong> smithsrusticranch@gmail.com</p>
+      </div>
+
+      <div class="biz-card cgk fade-in">
+        <span class="biz-tagline">— added in 2023 —</span>
+        <h3>🥧 Country Grill Kitchen</h3>
+        <p>Marietta's cottage bakery — Serve Safe certified, all-natural, no preservatives, no shortcuts. Custom cakes are her love language.</p>
+        <ul class="biz-list">
+          <li>Daily fresh-baked breads, pastries, cookies, bars, pies</li>
+          <li>Custom specialty &amp; birthday cakes</li>
+          <li>Handcrafted candy</li>
+          <li>Seasonal &amp; holiday specials</li>
+          <li>Catering (1 wk notice for 25+)</li>
+          <li>Jams, jellies, mixes, country décor</li>
+        </ul>
+        <p><strong>📞</strong> (765) 459-1216<br><strong>✉️</strong> countrygrillac@gmail.com / orders.cgk@gmail.com</p>
+      </div>
+
+      <div class="biz-card srr fade-in">
+        <span class="biz-tagline">— 25+ years experience —</span>
+        <h3>📒 S.R.R. Business Services</h3>
+        <p>Marietta's bookkeeping &amp; consulting practice. Small businesses, freelancers, and folks who'd rather spend their evenings doing anythin' but reconciling accounts.</p>
+        <ul class="biz-list">
+          <li>Bookkeeping</li>
+          <li>Business consulting</li>
+          <li>Freelance writing</li>
+          <li>Tax-time prep &amp; year-round support</li>
+        </ul>
+        <p><strong>📞</strong> (765) 459-1216<br><strong>✉️</strong> srrllcbooks@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="section section-dark">
+  <div class="container container-narrow text-center fade-in">
+    <p class="eyebrow" style="color:var(--honey)">Our Compass</p>
+    <h2 style="margin-bottom:var(--sp-6)">Mission &amp; Vision</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);text-align:left;">
+      <div style="padding:var(--sp-5);border:1px solid var(--saddle);background:rgba(212,160,23,.05)">
+        <p class="eyebrow" style="color:var(--honey);margin-bottom:var(--sp-3)">Mission</p>
+        <p style="color:var(--burlap);font-size:1.05rem;line-height:1.7">To bring back the ways of the homestead — fresh ingredients, hands-on care, and food made the way it ought to be made — for our neighbors, our community, and the next generation.</p>
+      </div>
+      <div style="padding:var(--sp-5);border:1px solid var(--saddle);background:rgba(212,160,23,.05)">
+        <p class="eyebrow" style="color:var(--honey);margin-bottom:var(--sp-3)">Vision</p>
+        <p style="color:var(--burlap);font-size:1.05rem;line-height:1.7">A storefront, a bigger kitchen, family activities, festivals, live events, and a Country Grill &amp; Activity Center — a real place where folks gather, eat well, and feel at home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<blockquote class="pull-quote fade-in" style="background:var(--cream)">
+  Four generations on the same piece of dirt, and we're not done yet.
+  <cite>— Greg &amp; Marietta Smith</cite>
+</blockquote>
+
+<!-- CTA -->
+<section class="cta-band">
+  <p class="eyebrow" style="color:var(--honey)">Want to come see for yourself?</p>
+  <h2>Stop by, neighbor</h2>
+  <p>The farm's at 9682 N 875 E, Otterbein, IN — about ten miles west of town. Always best to call ahead so we know to expect ya.</p>
+  <a href="contact.html" class="btn btn-secondary">Plan a Visit →</a>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <div class="logo-line"><img src="https://static.wixstatic.com/media/6b4e7c_6b0ab4839bc24110991646260378ddee~mv2.png/v1/fill/w_200,h_200,al_c,q_85/Country%20Grill%20Kitchen%20Logo.png" alt=""><h3>Smith's Rustic Ranch</h3></div>
+      <p>Down on the farm since 1837.</p>
+      <p style="font-family:var(--font-body);font-size:.9rem;color:var(--burlap)">9682 N 875 E<br>Otterbein, IN 47970</p>
+    </div>
+    <div class="footer-col"><h4>The Farm</h4><ul><li><a href="honey.html">Honey &amp; Bees</a></li><li><a href="farm.html">Farm Fresh</a></li><li><a href="bakery.html">The Bakery</a></li><li><a href="shop.html">Shop</a></li></ul></div>
+    <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Visit Us</a></li><li><a href="https://www.facebook.com/smithsrusticranch/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    <div class="footer-col"><h4>Holler</h4><ul><li><a href="tel:17659771525">(765) 977-1525</a></li><li><a href="tel:17654591216">(765) 459-1216</a></li><li><a href="mailto:smithsrusticranch@gmail.com">smithsrusticranch@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© <span data-year>2025</span> Smith's Rustic Ranch, LLC</span><span>Hoosier Homestead · 1977</span><span>Otterbein, IN</span></div>
+</footer>
+
+<script src="https://paymegpt.com/widget.js" data-widget="22413088" async></script>
+<script src="assets/script.js"></script>
+</body>
+</html>

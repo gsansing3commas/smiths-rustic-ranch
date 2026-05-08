@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Us — Smith's Rustic Ranch</title>
+<meta name="description" content="Visit Smith's Rustic Ranch and Country Grill Kitchen at 9682 N 875 E, Otterbein, IN. Call Greg about honey & bees, Marietta about the bakery, or just chat with our country helper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .contact-card {
+    background: var(--paper);
+    padding: var(--sp-6);
+    border: 1px solid var(--burlap-dark);
+    border-top: 5px solid var(--honey);
+    text-align: center;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -15px rgba(45,31,18,.25); }
+  .contact-card.cgk { border-top-color: var(--barn-red); }
+  .contact-card.srr { border-top-color: var(--forest); }
+  .contact-card .ic {
+    font-size: 2.5rem;
+    margin-bottom: var(--sp-3);
+  }
+  .contact-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: var(--sp-2);
+  }
+  .contact-card .role {
+    font-family: var(--font-script);
+    color: var(--saddle);
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: var(--sp-4);
+    line-height: 1;
+  }
+  .contact-card .lines a {
+    display: block;
+    padding: var(--sp-2) 0;
+    color: var(--coffee);
+    border-bottom: 1px dashed var(--burlap-dark);
+    font-size: .98rem;
+  }
+  .contact-card .lines a:last-child { border-bottom: none; }
+  .contact-card .lines a:hover { color: var(--barn-red); }
+
+  .chat-cta-card {
+    background: linear-gradient(135deg, var(--honey), var(--mustard));
+    padding: var(--sp-8) var(--sp-6);
+    border-radius: 4px;
+    color: var(--espresso);
+    text-align: center;
+    border: 3px double var(--coffee);
+    position: relative;
+    overflow: hidden;
+  }
+  .chat-cta-card::before {
+    content: '🐝';
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 2rem;
+    opacity: .3;
+  }
+  .chat-cta-card::after {
+    content: '🍯';
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    font-size: 2rem;
+    opacity: .3;
+  }
+  .chat-cta-card h2 { color: var(--ink); margin-bottom: var(--sp-3); }
+  .chat-cta-card p { color: var(--coffee); font-size: 1.1rem; max-width: 540px; margin: 0 auto var(--sp-5); }
+
+  .visit-info {
+    background: var(--paper);
+    padding: var(--sp-6);
+    border: 1px solid var(--burlap-dark);
+  }
+  .visit-info h3 { margin-bottom: var(--sp-3); display: flex; align-items: center; gap: var(--sp-2); }
+  .visit-info p { color: var(--coffee); margin-bottom: var(--sp-3); }
+  .visit-info .map-frame {
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--burlap), var(--burlap-dark));
+    border: 4px solid var(--paper);
+    box-shadow: 0 10px 30px -10px rgba(45,31,18,.3);
+    display: grid;
+    place-items: center;
+    color: var(--coffee);
+    margin-top: var(--sp-4);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(0deg, transparent 49.5%, rgba(139,90,43,.15) 50%, transparent 50.5%),
+      linear-gradient(90deg, transparent 49.5%, rgba(139,90,43,.15) 50%, transparent 50.5%);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+  .map-frame .pin {
+    width: 50px;
+    height: 50px;
+    background: var(--barn-red);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: relative;
+    box-shadow: 0 8px 20px rgba(168,69,58,.4);
+  }
+  .map-frame .pin::after {
+    content: '';
+    position: absolute;
+    inset: 13px;
+    background: var(--paper);
+    border-radius: 50%;
+  }
+  .map-frame .pin-label {
+    position: absolute;
+    bottom: 16px;
+    background: var(--paper);
+    padding: var(--sp-2) var(--sp-4);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--barn-red);
+    border: 1px solid var(--burlap-dark);
+    box-shadow: 0 4px 12px rgba(45,31,18,.15);
+    z-index: 2;
+  }
+  @media (max-width: 880px) {
+    .visit-info { grid-column: 1 / -1; }
+    section.section .container > div[style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📍 9682 N 875 E · Otterbein, IN 47970</span>
+  <span>About 10 miles west of town</span>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><img src="https://static.wixstatic.com/media/6b4e7c_6b0ab4839bc24110991646260378ddee~mv2.png/v1/fill/w_200,h_200,al_c,q_85/Country%20Grill%20Kitchen%20Logo.png" alt=""></span>
+      <span class="brand-text"><h1>Smith's Rustic Ranch</h1><p>&amp; Country Grill Kitchen</p></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav><ul class="nav-tabs">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="honey.html">Honey &amp; Bees</a></li>
+      <li><a href="farm.html">Farm Fresh</a></li>
+      <li><a href="bakery.html">The Bakery</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html" class="active">Visit Us</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <span class="script">come on by, friend</span>
+  <p class="eyebrow">Visit · Call · Chat</p>
+  <h1>Pull up a chair &amp; <em style="color:var(--barn-red);font-style:italic">say hi</em>.</h1>
+  <p>Whether ya want to call, drop us a line, or just chat with our country helper down in the corner — we'd love to hear from ya.</p>
+</section>
+
+<!-- THE BIG CHAT CTA -->
+<section class="section section-cream" style="padding-top:var(--sp-8)">
+  <div class="container container-narrow">
+    <div class="chat-cta-card fade-in">
+      <p class="eyebrow" style="color:var(--barn-red-dk)">The Easiest Way</p>
+      <h2>💬 Chat with our country helper</h2>
+      <p>Tap the chat bubble in the corner — our country helper's awake any time of day or night. Ask about products, place an order, get a quote, or just shoot the breeze. <strong>No forms, no fuss</strong> — just a friendly conversation.</p>
+      <button onclick="if(window.PayMeGPT && window.PayMeGPT.open){window.PayMeGPT.open();}else{alert('Tap the chat bubble down in the corner!');}" class="btn btn-primary" style="font-size:1.1rem;padding:1rem 2rem">Start a Chat 🐝</button>
+    </div>
+  </div>
+</section>
+
+<!-- THE PEOPLE -->
+<section class="section section-paper">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">Need a Real Person?</p>
+      <h2>Reach the right Smith</h2>
+      <p>Different questions, different folks. Here's who handles what.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="contact-card fade-in">
+        <div class="ic">🐝</div>
+        <h3>Greg Smith</h3>
+        <span class="role">— honey, bees &amp; the farm —</span>
+        <div class="lines">
+          <a href="tel:17659771525">📞 (765) 977-1525</a>
+          <a href="mailto:smithsrusticranch@gmail.com">✉️ smithsrusticranch@gmail.com</a>
+          <a href="https://www.facebook.com/smithsrusticranch/" target="_blank" rel="noopener">📘 Facebook</a>
+        </div>
+        <p style="font-size:.9rem;color:var(--coffee);margin-top:var(--sp-4);font-style:italic">Best to call after 3 PM — that's when the day's hive work wraps up.</p>
+      </div>
+
+      <div class="contact-card cgk fade-in">
+        <div class="ic">🥧</div>
+        <h3>Marietta Smith</h3>
+        <span class="role">— Country Grill Kitchen —</span>
+        <div class="lines">
+          <a href="tel:17654591216">📞 (765) 459-1216</a>
+          <a href="mailto:countrygrillac@gmail.com">✉️ countrygrillac@gmail.com</a>
+          <a href="mailto:orders.cgk@gmail.com">✉️ orders.cgk@gmail.com</a>
+          <a href="https://www.facebook.com/profile.php?id=61575596021584" target="_blank" rel="noopener">📘 Facebook</a>
+        </div>
+        <p style="font-size:.9rem;color:var(--coffee);margin-top:var(--sp-4);font-style:italic">Custom cakes, catering, holiday orders, and any baked-good questions.</p>
+      </div>
+
+      <div class="contact-card srr fade-in">
+        <div class="ic">📒</div>
+        <h3>S.R.R. Business Services</h3>
+        <span class="role">— bookkeeping &amp; consulting —</span>
+        <div class="lines">
+          <a href="tel:17654591216">📞 (765) 459-1216</a>
+          <a href="mailto:srrllcbooks@gmail.com">✉️ srrllcbooks@gmail.com</a>
+          <a href="https://www.facebook.com/SRRBUSINESSSERVICES" target="_blank" rel="noopener">📘 Facebook</a>
+        </div>
+        <p style="font-size:.9rem;color:var(--coffee);margin-top:var(--sp-4);font-style:italic">25+ years of bookkeeping, business consulting, and freelance writing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT THE FARM -->
+<section class="section section-burlap">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">Comin' To Visit?</p>
+      <h2>Find the farm</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:var(--sp-8);align-items:start;">
+      <div class="visit-info fade-in">
+        <h3>📍 The Address</h3>
+        <p style="font-size:1.2rem;font-weight:600;color:var(--ink)">
+          9682 N 875 E<br>
+          Otterbein, IN 47970
+        </p>
+        <p style="font-style:italic">About 10 miles west of Otterbein, on a quiet country road. You'll know you're close when the cell signal starts gettin' iffy.</p>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=9682+N+875+E+Otterbein+IN+47970" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top:var(--sp-3)">Open in Google Maps →</a>
+
+        <div class="map-frame">
+          <div class="pin"></div>
+          <div class="pin-label">Smith's Rustic Ranch</div>
+        </div>
+      </div>
+
+      <div class="visit-info fade-in">
+        <h3>🚪 Visiting Hours</h3>
+        <p>The farm's a working homestead — we're not always in the same spot at the same time, so it's <strong>always best to call ahead</strong> before drivin' out.</p>
+
+        <h3 style="margin-top:var(--sp-5)">📞 Best Times to Call</h3>
+        <ul style="list-style:none;padding:0;color:var(--coffee)">
+          <li style="padding:.5rem 0;border-bottom:1px dashed var(--burlap-dark)"><strong>Greg (honey/bees):</strong> after 3 PM</li>
+          <li style="padding:.5rem 0;border-bottom:1px dashed var(--burlap-dark)"><strong>Marietta (kitchen):</strong> daytime</li>
+          <li style="padding:.5rem 0"><strong>Pick-ups:</strong> by appointment</li>
+        </ul>
+
+        <h3 style="margin-top:var(--sp-5)">🚚 Shipping</h3>
+        <p style="font-size:.95rem">Honey and select retail items ship <strong>within Indiana only</strong>. Baked goods are pick-up at the farm — they're best eaten same-day.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="section section-cream">
+  <div class="container container-narrow text-center fade-in">
+    <p class="eyebrow">Stay In The Loop</p>
+    <h2 style="margin-bottom:var(--sp-5)">Follow along on Facebook</h2>
+    <p style="margin-bottom:var(--sp-6);color:var(--coffee);font-style:italic">Seasonal drops, new bakery items, swarm-removal stories, and life on the homestead — Facebook is where we share the day-to-day.</p>
+
+    <div style="display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap">
+      <a href="https://www.facebook.com/smithsrusticranch/" target="_blank" rel="noopener" class="btn btn-primary">📘 Smith's Rustic Ranch</a>
+      <a href="https://www.facebook.com/profile.php?id=61575596021584" target="_blank" rel="noopener" class="btn btn-secondary">📘 Country Grill Kitchen</a>
+      <a href="https://www.facebook.com/SRRBUSINESSSERVICES" target="_blank" rel="noopener" class="btn btn-ghost">📘 SRR Business Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-band">
+  <p class="eyebrow" style="color:var(--honey)">One last thing</p>
+  <h2>Whatever ya need — we've got ya</h2>
+  <p>Call, email, chat, or just drive on out. We're not goin' anywhere.</p>
+  <div style="display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap">
+    <a href="tel:17654591216" class="btn btn-secondary">📞 Call Marietta</a>
+    <a href="tel:17659771525" class="btn btn-ghost" style="color:var(--paper);border-color:var(--paper)">📞 Call Greg</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <div class="logo-line"><img src="https://static.wixstatic.com/media/6b4e7c_6b0ab4839bc24110991646260378ddee~mv2.png/v1/fill/w_200,h_200,al_c,q_85/Country%20Grill%20Kitchen%20Logo.png" alt=""><h3>Smith's Rustic Ranch</h3></div>
+      <p>Down on the farm since 1837.</p>
+      <p style="font-family:var(--font-body);font-size:.9rem;color:var(--burlap)">9682 N 875 E<br>Otterbein, IN 47970</p>
+    </div>
+    <div class="footer-col"><h4>The Farm</h4><ul><li><a href="honey.html">Honey &amp; Bees</a></li><li><a href="farm.html">Farm Fresh</a></li><li><a href="bakery.html">The Bakery</a></li><li><a href="shop.html">Shop</a></li></ul></div>
+    <div class="footer-col"><h4>About</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Visit Us</a></li><li><a href="https://www.facebook.com/smithsrusticranch/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+    <div class="footer-col"><h4>Holler</h4><ul><li><a href="tel:17659771525">(765) 977-1525</a></li><li><a href="tel:17654591216">(765) 459-1216</a></li><li><a href="mailto:smithsrusticranch@gmail.com">smithsrusticranch@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© <span data-year>2025</span> Smith's Rustic Ranch, LLC</span><span>Hoosier Homestead · 1977</span><span>Otterbein, IN</span></div>
+</footer>
+
+<script src="https://paymegpt.com/widget.js" data-widget="22413088" async></script>
+<script src="assets/script.js"></script>
+</body>
+</html>
